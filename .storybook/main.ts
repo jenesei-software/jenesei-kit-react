@@ -36,7 +36,7 @@ typescript: {
     <link
         rel="apple-touch-icon"
         sizes="120x120"
-        href="icons/icon-1204x120.png"
+        href="icons/icon-120x120.png"
     />
     <link
         rel="apple-touch-icon"
@@ -53,7 +53,7 @@ typescript: {
         sizes="180x180"
         href="icons/icon-180x180.png"
     />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <meta charset="UTF-8" />
     <meta
       name="viewport"

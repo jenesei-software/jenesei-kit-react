@@ -3,10 +3,13 @@ name: deploy-storybook
 on:
   release:
     types: [published]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
+  packages: read
   pages: write
   id-token: write
 
@@ -37,7 +40,7 @@ jobs:
       - name: Setup npmrc for GitHub Packages
         run: |
           touch ~/.npmrc
-          echo "//npm.pkg.github.com/:_authToken=${{ secrets.ACCESS_GITHUB_TOKEN }}" >> ~/.npmrc
+          echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" >> ~/.npmrc
           echo "@jenesei-software:registry=https://npm.pkg.github.com/" >> ~/.npmrc
         env:
           NPM_CONFIG_USERCONFIG: ~/.npmrc
@@ -45,7 +48,7 @@ jobs:
       - name: Install dependencies
         env:
           NPM_CONFIG_USERCONFIG: ~/.npmrc
-          NPM_TOKEN: ${{ secrets.ACCESS_GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           case "$PACKAGE_MANAGER" in
             npm) npm ci ;;

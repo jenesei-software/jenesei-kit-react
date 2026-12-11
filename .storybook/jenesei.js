@@ -4,7 +4,7 @@ export default create({
   base: 'light',
   brandTitle: 'Jenesei',
   brandUrl: 'https://jenesei.ru/',
-  brandImage: '/icons/icon-180x180.png',
+  brandImage: 'icons/icon-180x180.png',
   brandTarget: '_blank',
 
   color: '#395295',
