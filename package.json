@@ -55,7 +55,7 @@
     "@fontsource/roboto": "^5.1.0",
     "@fontsource/roboto-mono": "^5.2.6",
     "@fontsource/work-sans": "^5.2.5",
-    "@jenesei-software/jenesei-plugin-vite": "^2.6.0",
+    "@jenesei-software/jenesei-plugin-vite": "3.1.0",
     "@storybook/addon-docs": "^10.5.5",
     "@storybook/addon-links": "^10.5.5",
     "@storybook/react-vite": "^10.5.5",
