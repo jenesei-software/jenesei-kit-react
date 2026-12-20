@@ -14,9 +14,17 @@ export default defineConfig(() => {
 
   logger.info('isStorybookBuild: ', String(isStorybook));
 
-  const sizesBackgroundTransparent = [57, 64, 72, 76, 114, 120, 144, 152, 180, 192, 256, 384, 512];
-  const sizesBackgroundWhite: number[] = [];
+  const appleTouchSize = 180;
+  const sizesBackgroundTransparent = [57, 64, 72, 76, 114, 120, 144, 152, 192, 256, 384, 512];
   const sizesFavicon = [64];
+  const backgroundIcons = [
+    {
+      sizes: [appleTouchSize],
+      background: '#ffffff',
+      suffix: '',
+      includeInManifest: false,
+    },
+  ];
 
   return {
     resolve: {
@@ -37,9 +45,26 @@ export default defineConfig(() => {
           pathOutputDirectory: path.resolve(__dirname, '.storybook-public/icons'),
           prefix: 'icon',
           sizesBackgroundTransparent: sizesBackgroundTransparent,
-          sizesBackgroundWhite: sizesBackgroundWhite,
+          sizesBackgroundWhite: [],
+          backgroundIcons: backgroundIcons,
           sizesFavicon: sizesFavicon,
           faviconFileName: 'icon-64x64-favicon.ico',
+          manifest: {
+            path: path.resolve(__dirname, '.storybook-public/manifest.webmanifest'),
+            name: 'Jenesei Kit React',
+            shortName: 'Jen. Kit React',
+            description: 'The best kit for react',
+            startUrl: './',
+            scope: './',
+            display: 'standalone',
+            orientation: 'portrait',
+            backgroundColor: '#ffffff',
+            themeColor: '#ffffff',
+            iconsPath: 'icons',
+            maskableFromSize: 192,
+            faviconInManifest: false,
+            extra: { lang: 'en' },
+          },
         }),
       isStorybook &&
         pluginUpdateReadmePD({
